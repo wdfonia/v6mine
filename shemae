@@ -1,0 +1,24 @@
+n=int(input())
+f=list(map(int,input().split()))
+
+A=max(f)
+k=20
+
+while k<n and f[k]<=A-400:
+    k+=1
+k-=20
+
+q=[]
+for i in range(1,n):
+    if (f[i]<=A-400)!=(f[i-1]<=A-400):
+        q.append(i)
+
+for j in range(len(q)-3):
+    zub=q[j]
+    if zub<=20+3*k or f[zub]>A-400:
+        continue
+
+    if q[j+1]-zub==k and q[j+2]-q[j+1]==k:
+        if q[j+3]-q[j+2]==2*k:
+            print(q[j+3]*10)
+            break
